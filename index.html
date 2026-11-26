@@ -1,1 +1,332 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>PYVERSE | Python Learning Academy</title>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080d1c;--panel:#101a30;--text:#edf3ff;--muted:#9aabc8;--blue:#6588ff;--cyan:#39d5d0;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',sans-serif}
+button{font:inherit;cursor:pointer}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--border);background:#080d1cf2;position:sticky;top:0;z-index:20;backdrop-filter:blur(15px)}
+.logo{font-size:25px;font-weight:900;direction:ltr}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:24px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.header-btn,.primary{border:0;border-radius:12px;padding:11px 18px;color:white;background:linear-gradient(120deg,#526fff,#7958e9);font-weight:700}
+.hero{padding:85px 7% 65px;background:radial-gradient(ellipse at 80% 20%,#243e7b66,transparent 45%),radial-gradient(ellipse at 10% 80%,#176c7160,transparent 40%)}
+.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center}
+.tag{display:inline-block;color:var(--cyan);border:1px solid #39d5d044;padding:7px 14px;border-radius:30px;font-size:12px}
+h1{font-size:clamp(38px,5vw,65px);line-height:1.3;margin:22px 0}
+.gradient{background:linear-gradient(90deg,#55e0d7,#7a91ff);color:transparent;background-clip:text}
+.hero p{color:var(--muted);line-height:2;font-size:16px;max-width:620px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.secondary{background:#ffffff0c;color:white;border:1px solid var(--border);padding:11px 20px;border-radius:12px}
+.code-card{direction:ltr;text-align:left;background:#0b1224;border:1px solid #ffffff1b;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0008}
+.code-top{display:flex;gap:7px;margin-bottom:22px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff657a}
+.dot:nth-child(2){background:#f5c45b}.dot:nth-child(3){background:#51d69a}
+.code-card pre{font:14px/2 monospace;color:#dce8ff;white-space:pre-wrap}
+.purple{color:#b49aff}.green{color:#8be6b0}.yellow{color:#f5d77b}
+.stats{max-width:1050px;margin:auto;padding:25px 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:16px;text-align:center}
+.stat strong{font-size:25px;color:var(--cyan);display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.section-title{text-align:center;padding:55px 15px 25px}
+.section-title h2{font-size:30px}
+.section-title p{color:var(--muted)}
+.workspace{max-width:1250px;margin:25px auto 80px;padding:0 20px;display:grid;grid-template-columns:280px 1fr;gap:22px}
+.sidebar,.lesson-panel{background:var(--panel);border:1px solid var(--border);border-radius:20px}
+.sidebar{padding:20px;height:max-content;position:sticky;top:95px}
+.progress-line{height:7px;background:#26334c;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:.3s}
+.progress-label{font-size:12px;color:var(--muted)}
+.lesson-list{display:grid;gap:7px;margin-top:20px}
+.lesson-item{text-align:right;color:var(--muted);background:transparent;border:0;padding:12px;border-radius:10px;font-size:13px}
+.lesson-item:hover,.lesson-item.active{background:#24365a;color:white}
+.lesson-item.done:after{content:" ✓";color:var(--cyan)}
+.lesson-panel{padding:clamp(20px,4vw,40px);min-height:650px}
+.lesson-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.level{color:var(--cyan);font-size:12px}
+.lesson-panel h2{font-size:29px;margin:18px 0}
+.lesson-description{color:var(--muted);line-height:2}
+.lesson-content h3{margin-top:28px}
+.lesson-content p,.lesson-content li{line-height:2;color:#cbd6ec}
+.lesson-content pre{direction:ltr;text-align:left;overflow:auto;background:#080f20;padding:18px;border-radius:13px;border:1px solid var(--border);color:#bcebd2;font:14px/1.9 monospace}
+.note{background:#1b3150;border-right:3px solid var(--cyan);padding:14px;border-radius:10px;line-height:2;margin:20px 0}
+.quiz{background:#0c1528;padding:20px;border:1px solid var(--border);border-radius:15px;margin-top:30px}
+.quiz-option{display:block;width:100%;text-align:right;padding:12px;margin:9px 0;border:1px solid var(--border);background:#14213b;color:white;border-radius:10px}
+.quiz-result{min-height:25px;color:var(--cyan);font-size:14px}
+.lesson-controls{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.lesson-controls button{padding:11px 17px;border-radius:10px;border:0;font-weight:700}
+.complete{background:#173d3b;color:#7df0cf}
+.next{background:#526fff;color:white}
+.runner{max-width:1100px;margin:0 auto 80px;padding:0 20px}
+.runner-box{background:var(--panel);border:1px solid var(--border);padding:25px;border-radius:20px}
+.runner textarea{width:100%;min-height:190px;direction:ltr;text-align:left;color:#d9e6ff;background:#080f20;border:1px solid var(--border);padding:17px;border-radius:12px;resize:vertical;font:14px/1.8 monospace}
+.run-btn{background:linear-gradient(120deg,#16a78f,#2579c9);color:white;border:0;padding:12px 24px;border-radius:10px;margin:12px 0}
+.output{direction:ltr;text-align:left;white-space:pre-wrap;background:#080f20;padding:15px;border-radius:10px;min-height:60px;color:#9be6bb;font-family:monospace}
+footer{border-top:1px solid var(--border);padding:35px 20px;text-align:center;color:var(--muted);font-size:13px}
+footer strong{color:var(--cyan)}
+@media(max-width:800px){nav{display:none}.hero-inner{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.sidebar{position:static}.lesson-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.stats{grid-template-columns:1fr}.lesson-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PY<span>VERSE</span></div>
+ <nav><a href="#home">خانه</a><a href="#course">دوره آموزشی</a><a href="#practice">محیط تمرین</a></nav>
+ <button class="header-btn" id="languageBtn">English</button>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div>
+   <span class="tag">PYTHON LEARNING ACADEMY</span>
+   <h1>جهان برنامه‌نویسی را با <span class="gradient">پایتون</span> کشف کن.</h1>
+   <p>از اولین خط کد تا ساخت پروژه‌های پیشرفته؛ پایتون را قدم‌به‌قدم، با مثال‌های واقعی و تمرین‌های کاربردی یاد بگیر.</p>
+   <div class="hero-actions">
+    <button class="primary" onclick="document.getElementById('course').scrollIntoView({behavior:'smooth'})">شروع یادگیری ←</button>
+    <button class="secondary" onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'})">آزمایشگاه کدنویسی</button>
+   </div>
+  </div>
+  <div class="code-card">
+   <div class="code-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+   <pre><span class="purple">def</span> <span class="yellow">discover_python</span>():
+    name = <span class="green">"PYVERSE"</span>
+    print(<span class="green">"Welcome to "</span> + name)
+
+discover_python()
+
+<span class="purple"># Your journey starts here!</span></pre>
+  </div>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong>۱۲</strong><span>مرحله آموزشی</span></div>
+ <div class="stat"><strong>۳</strong><span>سطح یادگیری</span></div>
+ <div class="stat"><strong>∞</strong><span>امکان تمرین و پیشرفت</span></div>
+</div>
+
+<section id="course">
+ <div class="section-title"><h2>مسیر یادگیری پایتون</h2><p>از مفاهیم پایه شروع کن و به مهارت‌های پیشرفته برس.</p></div>
+ <div class="workspace">
+  <aside class="sidebar">
+   <h3>سرفصل‌های دوره</h3>
+   <div class="progress-label" id="progressText">۰ از ۱۲ درس تکمیل شده</div>
+   <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+   <div class="lesson-list" id="lessonList"></div>
+  </aside>
+  <main class="lesson-panel">
+   <div class="lesson-top"><span class="level" id="lessonLevel"></span><span class="progress-label" id="lessonNumber"></span></div>
+   <h2 id="lessonTitle"></h2>
+   <p class="lesson-description" id="lessonDescription"></p>
+   <div class="lesson-content" id="lessonContent"></div>
+   <div class="quiz">
+    <h3>آزمون کوتاه این درس</h3>
+    <p id="quizQuestion"></p>
+    <div id="quizOptions"></div>
+    <div class="quiz-result" id="quizResult"></div>
+   </div>
+   <div class="lesson-controls">
+    <button class="complete" onclick="markComplete()">✓ تکمیل درس</button>
+    <button class="next" onclick="changeLesson(1)">درس بعدی ←</button>
+   </div>
+  </main>
+ </div>
+</section>
+
+<section id="practice" class="runner">
+ <div class="section-title"><h2>آزمایشگاه پایتون</h2><p>کد بنویس، اجرا کن و نتیجه را همین‌جا ببین!</p></div>
+ <div class="runner-box">
+  <h3>محیط اجرای کد Python</h3>
+  <textarea id="codeInput" spellcheck="false">name = "PYVERSE"
+print("Hello", name)
+print("I am learning Python!")</textarea>
+  <button class="run-btn" onclick="runCode()">▶ اجرای کد</button>
+  <span id="runtimeStatus" class="progress-label">برای اجرای کد، دکمه را بزن.</span>
+  <h4>خروجی برنامه</h4>
+  <div class="output" id="output">Your output will appear here...</div>
+ </div>
+</section>
+
+<footer><strong>PYVERSE</strong> — Python Learning Academy<p>یادگیری امروز، مهارت فردا.</p></footer>
+
+<script>
+const lessons=[
+{title:"آشنایی با پایتون",level:"مقدماتی",desc:"پایتون یک زبان برنامه‌نویسی ساده، قدرتمند و پرکاربرد است. با آن می‌توان وب‌سایت، نرم‌افزار، ابزارهای هوشمند و پروژه‌های علمی ساخت.",content:`<h3>پایتون چیست؟</h3><p>پایتون زبانی سطح بالا است؛ یعنی نوشتن و خواندن کدهای آن برای انسان نسبتاً آسان است.</p><h3>اولین برنامه</h3><pre>print("Hello, World!")</pre><p>تابع print برای نمایش اطلاعات در خروجی استفاده می‌شود.</p><div class="note">نکته: متن‌ها در پایتون معمولاً داخل کوتیشن قرار می‌گیرند.</div>`,question:"کدام دستور برای نمایش متن در خروجی استفاده می‌شود؟",options:["input()","print()","show()","write()"],answer:1},
+{title:"متغیرها و انواع داده",level:"مقدماتی",desc:"متغیر مکانی برای نگهداری یک مقدار در برنامه است. در پایتون می‌توان انواع مختلفی از داده را در متغیرها ذخیره کرد.",content:`<h3>ساخت متغیر</h3><pre>name = "Ali"
+age = 14
+height = 1.72
+is_student = True</pre><h3>انواع داده مهم</h3><ul><li>str: متن</li><li>int: عدد صحیح</li><li>float: عدد اعشاری</li><li>bool: درست یا نادرست</li></ul><pre>print(type(age))
+print(type(height))</pre><div class="note">برای بررسی نوع یک داده از تابع type استفاده می‌کنیم.</div>`,question:"نوع داده 12.5 چیست؟",options:["int","str","float","bool"],answer:2},
+{title:"عملگرهای ریاضی",level:"مقدماتی",desc:"با عملگرها می‌توان محاسبات ریاضی و مقایسه‌ای انجام داد.",content:`<h3>عملگرهای اصلی</h3><pre>a = 10
+b = 3
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)</pre><p>تقسیم معمولی /، تقسیم صحیح //، باقیمانده % و توان ** است.</p><div class="note">مثال: حاصل 10 % 3 برابر 1 است.</div>`,question:"حاصل 17 % 5 چند است؟",options:["2","3","5","12"],answer:0},
+{title:"دریافت ورودی از کاربر",level:"مقدماتی",desc:"با input می‌توان اطلاعات را از کاربر دریافت کرد. خروجی اولیه این تابع از نوع رشته است.",content:`<h3>دریافت نام</h3><pre>name = input("What is your name? ")
+print("Hello", name)</pre><h3>تبدیل نوع داده</h3><pre>age = int(input("Enter your age: "))
+print(age + 1)</pre><div class="note">اگر ورودی عددی لازم داری، ممکن است به int یا float نیاز داشته باشی.</div>`,question:"خروجی اولیه تابع input از چه نوعی است؟",options:["int","float","str","bool"],answer:2},
+{title:"شرط‌ها و تصمیم‌گیری",level:"متوسط",desc:"با دستورهای if و elif و else برنامه می‌تواند بر اساس شرایط مختلف تصمیم بگیرد.",content:`<h3>ساختار شرط</h3><pre>score = 18
+if score >= 10:
+    print("Passed")
+else:
+    print("Try again")</pre><p>برای بررسی چند حالت می‌توان از elif استفاده کرد.</p><pre>temperature = 25
+if temperature > 30:
+    print("Hot")
+elif temperature > 15:
+    print("Normal")
+else:
+    print("Cold")</pre><div class="note">تورفتگی در پایتون اهمیت زیادی دارد؛ دستورات داخل شرط باید تورفته باشند.</div>`,question:"کدام دستور برای بررسی حالت دوم به کار می‌رود؟",options:["for","elif","def","return"],answer:1},
+{title:"حلقه‌های تکرار",level:"متوسط",desc:"حلقه‌ها برای اجرای چندباره دستورات استفاده می‌شوند. دو نوع پرکاربرد آن for و while هستند.",content:`<h3>حلقه for</h3><pre>for i in range(5):
+    print(i)</pre><h3>حلقه while</h3><pre>number = 1
+while number <= 3:
+    print(number)
+    number += 1</pre><div class="note">range(5) اعداد ۰ تا ۴ را تولید می‌کند، نه ۵ را.</div>`,question:"range(4) چند عدد تولید می‌کند؟",options:["3","4","5","0"],answer:1},
+{title:"لیست‌ها (Lists)",level:"متوسط",desc:"لیست مجموعه‌ای مرتب از داده‌هاست که می‌توان چند مقدار را در آن ذخیره کرد.",content:`<h3>ساخت لیست</h3><pre>fruits = ["apple", "banana", "orange"]
+print(fruits[0])
+fruits.append("grape")
+print(len(fruits))</pre><p>شماره‌گذاری اعضای لیست از صفر شروع می‌شود. با append می‌توان عضو جدید اضافه کرد.</p><div class="note">برای دسترسی به اولین عضو از اندیس صفر استفاده می‌کنیم.</div>`,question:"اندیس اولین عضو لیست چیست؟",options:["1","-1","0","2"],answer:2},
+{title:"توابع (Functions)",level:"متوسط",desc:"تابع بخشی از کد است که می‌توان آن را تعریف کرد و در قسمت‌های مختلف برنامه دوباره به کار برد.",content:`<h3>تعریف تابع</h3><pre>def greet(name):
+    print("Hello", name)
+greet("Sara")</pre><h3>بازگرداندن مقدار</h3><pre>def square(number):
+    return number * number
+result = square(5)
+print(result)</pre><div class="note">return نتیجه را از تابع برمی‌گرداند.</div>`,question:"برای تعریف تابع از کدام کلمه استفاده می‌شود؟",options:["function","def","make","func"],answer:1},
+{title:"رشته‌ها و کار با متن",level:"متوسط",desc:"رشته‌ها برای ذخیره و پردازش متن استفاده می‌شوند. پایتون ابزارهای متنوعی برای کار با رشته‌ها دارد.",content:`<h3>چند عملیات مهم</h3><pre>text = "Python Programming"
+print(text.upper())
+print(text.lower())
+print(len(text))
+print(text.replace("Python", "PYVERSE"))</pre><h3>برش رشته</h3><pre>word = "PYTHON"
+print(word[0:3])</pre><div class="note">برش 0:3 حروف با اندیس‌های صفر، یک و دو را برمی‌گرداند.</div>`,question:"متد upper چه کاری انجام می‌دهد؟",options:["حروف را کوچک می‌کند","حروف را بزرگ می‌کند","متن را حذف می‌کند","متن را برعکس می‌کند"],answer:1},
+{title:"دیکشنری و مجموعه‌ها",level:"پیشرفته",desc:"دیکشنری داده‌ها را به شکل کلید و مقدار نگهداری می‌کند. مجموعه نیز برای نگهداری اعضای یکتا مناسب است.",content:`<h3>دیکشنری</h3><pre>student = {
+    "name": "Sara",
+    "score": 19
+}
+print(student["name"])</pre><h3>مجموعه</h3><pre>numbers = {1, 2, 2, 3}
+print(numbers)</pre><div class="note">در set مقادیر تکراری نگهداری نمی‌شوند.</div>`,question:"ویژگی مهم set چیست؟",options:["مرتب‌سازی خودکار","حذف اعضای تکراری","ذخیره کلید و مقدار","فقط متن می‌پذیرد"],answer:1},
+{title:"مدیریت خطا و فایل‌ها",level:"پیشرفته",desc:"برنامه‌نویس باید خطاهای احتمالی را مدیریت کند و بتواند اطلاعات را در فایل‌ها ذخیره یا از آن‌ها بخواند.",content:`<h3>مدیریت خطا</h3><pre>try:
+    number = int("abc")
+except ValueError:
+    print("Invalid number")</pre><h3>کار با فایل</h3><pre>with open("notes.txt", "w") as file:
+    file.write("Hello Python")</pre><div class="note">عبارت with کمک می‌کند فایل پس از پایان کار به‌درستی بسته شود.</div>`,question:"برای مدیریت خطا از کدام ساختار استفاده می‌شود؟",options:["if / else","try / except","for / while","def / return"],answer:1},
+{title:"شی‌گرایی و کلاس‌ها",level:"پیشرفته",desc:"برنامه‌نویسی شی‌گرا روشی برای سازمان‌دهی کد است. کلاس‌ها قالبی برای ساخت اشیا هستند.",content:`<h3>ساخت کلاس</h3><pre>class Student:
+    def __init__(self, name):
+        self.name = name
+    def introduce(self):
+        print("My name is", self.name)
+person = Student("Ali")
+person.introduce()</pre><p>متد __init__ هنگام ساخت شیء اجرا می‌شود و self به نمونه فعلی اشاره می‌کند.</p><div class="note">کلاس‌ها در پروژه‌های بزرگ به سازمان‌دهی بهتر کد کمک می‌کنند.</div>`,question:"برای تعریف کلاس از چه کلمه‌ای استفاده می‌شود؟",options:["object","class","struct","new"],answer:1}
+];
+
+let current=0;
+let completed=JSON.parse(localStorage.getItem("pyverse_completed")||"[]");
+let language="fa";
+
+function renderList(){
+ const list=document.getElementById("lessonList");
+ list.innerHTML="";
+ lessons.forEach((lesson,i)=>{
+  const btn=document.createElement("button");
+  btn.className="lesson-item"+(i===current?" active":"")+(completed.includes(i)?" done":"");
+  btn.textContent=(i+1)+". "+lesson.title;
+  btn.onclick=()=>{current=i;renderLesson()};
+  list.appendChild(btn);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ document.getElementById("progressText").textContent=completed.length+" از "+lessons.length+" درس تکمیل شده";
+ document.getElementById("progressFill").style.width=(completed.length/lessons.length*100)+"%";
+}
+function renderLesson(){
+ const l=lessons[current];
+ document.getElementById("lessonTitle").textContent=l.title;
+ document.getElementById("lessonLevel").textContent="سطح "+l.level;
+ document.getElementById("lessonNumber").textContent="درس "+(current+1)+" از "+lessons.length;
+ document.getElementById("lessonDescription").textContent=l.desc;
+ document.getElementById("lessonContent").innerHTML=l.content;
+ document.getElementById("quizQuestion").textContent=l.question;
+ document.getElementById("quizResult").textContent="";
+ const options=document.getElementById("quizOptions");
+ options.innerHTML="";
+ l.options.forEach((option,i)=>{
+  const b=document.createElement("button");
+  b.className="quiz-option";
+  b.textContent=String.fromCharCode(65+i)+") "+option;
+  b.onclick=()=>{
+   document.getElementById("quizResult").textContent=i===l.answer?"آفرین! پاسخ درست است. ✓":"پاسخ درست نیست؛ دوباره تلاش کن.";
+  };
+  options.appendChild(b);
+ });
+ renderList();
+}
+function markComplete(){
+ if(!completed.includes(current))completed.push(current);
+ localStorage.setItem("pyverse_completed",JSON.stringify(completed));
+ renderList();
+ document.getElementById("quizResult").textContent="این درس به‌عنوان تکمیل‌شده ثبت شد.";
+}
+function changeLesson(step){
+ current=Math.max(0,Math.min(lessons.length-1,current+step));
+ renderLesson();
+}
+document.getElementById("languageBtn").addEventListener("click",()=>{
+ language=language==="fa"?"en":"fa";
+ if(language==="en"){
+  document.documentElement.lang="en";
+  document.documentElement.dir="ltr";
+  document.getElementById("languageBtn").textContent="فارسی";
+  document.querySelector(".hero h1").innerHTML='Discover the world of <span class="gradient">Python</span>.';
+  document.querySelector(".hero p").textContent="From your first line of code to advanced projects. Learn Python step by step.";
+  document.querySelector(".hero .tag").textContent="PYTHON LEARNING ACADEMY";
+  document.querySelector("#course .section-title h2").textContent="Your Python Learning Path";
+  document.querySelector("#course .section-title p").textContent="Start with the basics and build advanced skills.";
+ }else{
+  document.documentElement.lang="fa";
+  document.documentElement.dir="rtl";
+  document.getElementById("languageBtn").textContent="English";
+  document.querySelector(".hero h1").innerHTML='جهان برنامه‌نویسی را با <span class="gradient">پایتون</span> کشف کن.';
+  document.querySelector(".hero p").textContent="از اولین خط کد تا ساخت پروژه‌های پیشرفته؛ پایتون را قدم‌به‌قدم، با مثال‌های واقعی و تمرین‌های کاربردی یاد بگیر.";
+  document.querySelector(".hero .tag").textContent="PYTHON LEARNING ACADEMY";
+  document.querySelector("#course .section-title h2").textContent="مسیر یادگیری پایتون";
+  document.querySelector("#course .section-title p").textContent="از مفاهیم پایه شروع کن و به مهارت‌های پیشرفته برس.";
+ }
+});
+renderLesson();
+
+let pyodideInstance=null;
+async function runCode(){
+ const output=document.getElementById("output");
+ const status=document.getElementById("runtimeStatus");
+ const code=document.getElementById("codeInput").value;
+ output.textContent="";
+ status.textContent="در حال آماده‌سازی محیط پایتون...";
+ try{
+  if(!pyodideInstance)pyodideInstance=await loadPyodide();
+  let printed="";
+  pyodideInstance.setStdout({batched:s=>{printed+=s+"\n"}});
+  pyodideInstance.setStderr({batched:s=>{printed+=s+"\n"}});
+  await pyodideInstance.runPythonAsync(code);
+  output.textContent=printed||"Program finished without output.";
+  status.textContent="اجرای برنامه با موفقیت تمام شد.";
+ }catch(error){
+  output.textContent=String(error);
+  status.textContent="در اجرای برنامه خطایی رخ داد.";
+ }
+}
+</script>
+</body>
+</html>
+
